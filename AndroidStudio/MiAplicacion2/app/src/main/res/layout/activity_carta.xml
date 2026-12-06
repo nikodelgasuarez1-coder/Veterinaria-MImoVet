@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/fondo_general"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Carta de productos"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:textColor="@color/verde_principal"
+        android:gravity="center"
+        android:paddingTop="8dp"
+        android:paddingBottom="4dp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Todo para el cuidado de tu mascota"
+        android:textSize="14sp"
+        android:textColor="@color/texto_secundario"
+        android:gravity="center"
+        android:layout_marginBottom="14dp" />
+
+    <Button
+        android:id="@+id/btnVolverMenu"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Volver al menú"
+        android:textAllCaps="false"
+        android:background="@drawable/bg_button_dark"
+        android:textColor="@color/white"
+        android:visibility="gone"
+        android:layout_marginBottom="8dp" />
+
+    <Button
+        android:id="@+id/btnIrCarrito"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="52dp"
+        android:text="Ver carrito de compras"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:background="@drawable/bg_button_primary"
+        android:layout_marginBottom="8dp" />
+
+    <EditText android:id="@+id/buscarProductos" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Buscar productos" android:singleLine="true" android:inputType="text" android:background="@drawable/bg_input_veterinaria" android:padding="12dp" android:layout_marginBottom="6dp" />
+    <Spinner android:id="@+id/filtroCategoria" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8dp" />
+    <ProgressBar
+        android:id="@+id/progresoProductos"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:indeterminateTint="@color/verde_principal"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/textoEstado"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/rojo_error"
+        android:textSize="14sp"
+        android:gravity="center"
+        android:padding="8dp" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:id="@+id/contenedorProductos"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="12dp" />
+
+    </ScrollView>
+
+</LinearLayout>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/fondo_general" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="22dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Finalizar compra" android:textColor="@color/verde_principal"
+            android:textSize="28sp" android:textStyle="bold" android:gravity="center" android:paddingTop="10dp" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Confirma tu pedido de forma segura" android:textColor="@color/texto_secundario"
+            android:textSize="15sp" android:gravity="center" android:layout_marginTop="6dp" android:layout_marginBottom="20dp" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="18dp" android:background="@drawable/bg_card_veterinaria">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Resumen del pedido" android:textSize="18sp" android:textStyle="bold" android:textColor="@color/texto_principal" />
+            <TextView android:id="@+id/textoResumenCompra" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Calculando total..." android:textColor="@color/verde_principal" android:textSize="17sp"
+                android:textStyle="bold" android:layout_marginTop="8dp" />
+        </LinearLayout>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Dirección de entrega"
+            android:textColor="@color/texto_principal" android:textStyle="bold" android:textSize="16sp" android:layout_marginTop="22dp" />
+        <EditText android:id="@+id/editDireccionEntrega" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:minHeight="54dp" android:layout_marginTop="7dp" android:padding="14dp" android:singleLine="false"
+            android:inputType="textPostalAddress|textCapSentences" android:hint="Barrio, calle, número y detalles"
+            android:background="@drawable/bg_input_veterinaria" android:textColor="@color/texto_principal" android:textColorHint="@color/texto_secundario" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Método de pago simulado"
+            android:textColor="@color/texto_principal" android:textStyle="bold" android:textSize="16sp" android:layout_marginTop="22dp" />
+        <RadioGroup android:id="@+id/grupoMetodoPago" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="14dp" android:layout_marginTop="7dp" android:background="@drawable/bg_card_veterinaria">
+            <RadioButton android:id="@+id/radioEfectivo" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Efectivo — pago pendiente" android:textColor="@color/texto_principal" android:checked="true" />
+            <RadioButton android:id="@+id/radioTransferencia" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Transferencia — simulada, pendiente" android:textColor="@color/texto_principal" />
+        </RadioGroup>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Esta versión no realiza cobros reales. El pedido se guardará con estado Pendiente hasta que sea gestionado." android:textColor="@color/texto_secundario"
+            android:textSize="13sp" android:layout_marginTop="12dp" android:padding="4dp" />
+        <ProgressBar android:id="@+id/progresoCompra" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="center" android:indeterminateTint="@color/verde_principal" android:visibility="gone" android:layout_marginTop="12dp" />
+        <Button android:id="@+id/btnConfirmarCompra" android:layout_width="match_parent" android:layout_height="56dp"
+            android:text="Confirmar pedido" android:textAllCaps="false" android:textSize="16sp" android:textStyle="bold"
+            android:textColor="@color/white" android:backgroundTint="@color/verde_principal" android:layout_marginTop="20dp" />
+        <Button android:id="@+id/btnCancelarCompra" android:layout_width="match_parent" android:layout_height="52dp"
+            android:text="Volver al carrito" android:textAllCaps="false" android:textColor="@color/verde_oscuro"
+            android:backgroundTint="@color/verde_claro" android:layout_marginTop="10dp" android:layout_marginBottom="12dp" />
+    </LinearLayout>
+</ScrollView>

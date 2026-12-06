@@ -1,0 +1,10 @@
+**/.gradle/
+**/build/
+**/local.properties
+**/*.apk
+**/*.aab
+**/uploads/**
+**/private/**
+**/.env
+**/*.jks
+**/*.keystore

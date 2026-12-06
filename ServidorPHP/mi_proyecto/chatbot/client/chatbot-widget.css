@@ -1,0 +1,280 @@
+/* ═══════════════════════════════════════════════════════════════
+   chatbot-widget.css — Estilos del widget de chat
+   Hechos con variables CSS para que puedas cambiar el color
+   redefining  --cb-primary  y --cb-accent
+   ═══════════════════════════════════════════════════════════════ */
+
+.aichat-root {
+  --cb-primary:  #4f46e5;
+  --cb-accent:   #06b6d4;
+  --cb-bg:       #ffffff;
+  --cb-soft:     #f8fafc;
+  --cb-line:     #e2e8f0;
+  --cb-text:     #0f172a;
+  --cb-muted:    #64748b;
+  --cb-radius:   18px;
+  --cb-shadow:   0 20px 50px rgba(15, 23, 42, .22);
+  --cb-font:     system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 99999;
+  font-family: var(--cb-font);
+  color: var(--cb-text);
+  line-height: 1.55;
+}
+
+/* ── Botón flotante ───────────────────────────────────────────── */
+.aichat-fab {
+  position: relative;
+  width: 60px; height: 60px;
+  border: 0; padding: 0; margin: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--cb-primary), var(--cb-accent));
+  color: #fff; cursor: pointer;
+  display: grid; place-items: center;
+  box-shadow: 0 12px 30px rgba(79, 70, 229, .42);
+  transition: transform .26s cubic-bezier(.4, 0, .2, 1);
+}
+.aichat-fab:hover  { transform: scale(1.08); }
+.aichat-fab:active { transform: scale(.96); }
+.aichat-fab:focus-visible { outline: 3px solid var(--cb-accent); outline-offset: 3px; }
+
+.aichat-fab svg { width: 27px; height: 27px; }
+
+/* Halo pulsante */
+.aichat-fab::before {
+  content: '';
+  position: absolute; inset: 0;
+  border-radius: 50%;
+  background: inherit;
+  animation: aichat-pulse 2.4s cubic-bezier(.4, 0, .2, 1) infinite;
+  z-index: -1;
+}
+@keyframes aichat-pulse {
+  0%   { transform: scale(1);   opacity: .55; }
+  70%  { transform: scale(1.75); opacity: 0; }
+  100% { transform: scale(1.75); opacity: 0; }
+}
+
+/* Icono de "cerrar" al abrir */
+.aichat-fab .ico-cerrar { display: none; }
+.aichat-root.abierto .aichat-fab .ico-cerrar { display: block; }
+.aichat-root.abierto .aichat-fab .ico-abrir  { display: none; }
+.aichat-root.abierto .aichat-fab::before { animation: none; }
+
+/* ── Panel del chat ───────────────────────────────────────────── */
+.aichat-panel {
+  position: absolute;
+  right: 0; bottom: 74px;
+  width: 380px; height: 540px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 110px);
+  background: var(--cb-bg);
+  border: 1px solid var(--cb-line);
+  border-radius: var(--cb-radius);
+  box-shadow: var(--cb-shadow);
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+}
+.aichat-root.abierto .aichat-panel { display: flex; }
+
+/* ── Encabezado ───────────────────────────────────────────────── */
+.aichat-head {
+  display: flex; align-items: center; gap: 12px;
+  padding: 15px 17px;
+  background: linear-gradient(120deg, var(--cb-primary), var(--cb-accent));
+  color: #fff;
+  flex-shrink: 0;
+}
+.aichat-avatar {
+  width: 42px; height: 42px; flex-shrink: 0;
+  display: grid; place-items: center;
+  background: rgba(255, 255, 255, .22);
+  border-radius: 50%; font-size: 21px;
+}
+.aichat-head-info { flex: 1; min-width: 0; }
+.aichat-head-info strong {
+  display: block; font-size: 14.5px; font-weight: 700;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.aichat-status {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11.5px; opacity: .95;
+}
+.aichat-status i {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #4ade80; flex-shrink: 0;
+}
+.aichat-status.offline i { background: #fbbf24; }
+
+.aichat-head button {
+  background: rgba(255, 255, 255, .14);
+  border: 0; color: #fff; cursor: pointer;
+  width: 32px; height: 32px; border-radius: 9px;
+  font-size: 17px; line-height: 1;
+  display: grid; place-items: center;
+  transition: background .2s;
+  flex-shrink: 0;
+}
+.aichat-head button:hover { background: rgba(255, 255, 255, .3); }
+
+/* ── Mensajes ─────────────────────────────────────────────────── */
+.aichat-msgs {
+  flex: 1; overflow-y: auto;
+  padding: 18px;
+  background: var(--cb-soft);
+  display: flex; flex-direction: column; gap: 11px;
+  overscroll-behavior: contain;
+}
+.aichat-msgs::-webkit-scrollbar { width: 7px; }
+.aichat-msgs::-webkit-scrollbar-thumb {
+  background: #cbd5e1; border-radius: 99px;
+}
+
+.aichat-msg {
+  max-width: 84%;
+  padding: 11px 15px;
+  border-radius: 16px;
+  font-size: 14px;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+  animation: aichat-in .24s cubic-bezier(.4, 0, .2, 1);
+}
+@keyframes aichat-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.aichat-msg.bot {
+  align-self: flex-start;
+  background: var(--cb-bg);
+  border: 1px solid var(--cb-line);
+  border-bottom-left-radius: 5px;
+}
+.aichat-msg.user {
+  align-self: flex-end;
+  background: var(--cb-primary);
+  color: #fff;
+  border-bottom-right-radius: 5px;
+}
+.aichat-msg.error {
+  background: #fef2f2; border-color: #fecaca; color: #b91c1c;
+  align-self: flex-start;
+}
+
+/* Marca de tiempo */
+.aichat-msg .hora {
+  display: block; margin-top: 5px;
+  font-size: 10px; opacity: .6;
+}
+
+/* Indicador de escritura */
+.aichat-msg.escribiendo {
+  display: flex; gap: 5px; align-items: center; padding: 15px 17px;
+}
+.aichat-msg.escribiendo i {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--cb-muted);
+  animation: aichat-blink 1.3s infinite;
+}
+.aichat-msg.escribiendo i:nth-child(2) { animation-delay: .2s; }
+.aichat-msg.escribiendo i:nth-child(3) { animation-delay: .4s; }
+@keyframes aichat-blink {
+  0%, 60%, 100% { opacity: .3; transform: translateY(0); }
+  30%           { opacity: 1;  transform: translateY(-4px); }
+}
+
+/* ── Chips de sugerencia ──────────────────────────────────────── */
+.aichat-chips {
+  display: flex; gap: 7px;
+  padding: 11px 13px;
+  background: var(--cb-bg);
+  border-top: 1px solid var(--cb-line);
+  overflow-x: auto;
+  flex-shrink: 0;
+  scrollbar-width: none;
+}
+.aichat-chips::-webkit-scrollbar { display: none; }
+
+.aichat-chip {
+  flex-shrink: 0;
+  padding: 7px 13px;
+  border: 1px solid var(--cb-line);
+  border-radius: 99px;
+  background: #eef2ff; color: var(--cb-primary);
+  font: inherit; font-size: 12.5px; font-weight: 700;
+  cursor: pointer; white-space: nowrap;
+  transition: background .2s, color .2s;
+}
+.aichat-chip:hover { background: var(--cb-primary); color: #fff; }
+
+/* ── Campo de escritura ───────────────────────────────────────── */
+.aichat-form {
+  display: flex; gap: 9px;
+  padding: 12px;
+  background: var(--cb-bg);
+  border-top: 1px solid var(--cb-line);
+  flex-shrink: 0;
+}
+.aichat-form textarea {
+  flex: 1; min-width: 0;
+  padding: 12px 15px;
+  max-height: 110px; min-height: 44px;
+  border: 1.5px solid var(--cb-line);
+  border-radius: 22px;
+  background: var(--cb-soft);
+  color: var(--cb-text);
+  font: inherit; font-size: 14px;
+  resize: none; line-height: 1.45;
+}
+.aichat-form textarea:focus {
+  outline: none; border-color: var(--cb-primary); background: #fff;
+}
+.aichat-form textarea::placeholder { color: var(--cb-muted); }
+
+.aichat-send {
+  width: 44px; height: 44px; flex-shrink: 0;
+  border: 0; border-radius: 50%;
+  background: var(--cb-primary); color: #fff;
+  cursor: pointer;
+  display: grid; place-items: center;
+  transition: background .2s, transform .2s;
+}
+.aichat-send:hover:not(:disabled) { background: var(--cb-primary); transform: scale(1.07); }
+.aichat-send:disabled { opacity: .5; cursor: not-allowed; }
+.aichat-send svg { width: 19px; height: 19px; }
+
+/* ── Aviso de error de conexión ───────────────────────────────── */
+.aichat-red {
+  padding: 9px 14px;
+  background: #fef2f2; color: #b91c1c;
+  border-top: 1px solid #fecaca;
+  font-size: 12.5px; text-align: center;
+  display: none;
+  flex-shrink: 0;
+}
+.aichat-root.error-red .aichat-red { display: block; }
+
+/* ── Pantallas pequeñas ───────────────────────────────────────── */
+@media (max-width: 480px) {
+  .aichat-root    { right: 14px; bottom: 14px; }
+  .aichat-fab     { width: 54px; height: 54px; }
+  .aichat-panel   {
+    right: -4px; left: -4px; bottom: 66px;
+    width: auto;
+    height: min(72vh, 520px);
+  }
+}
+
+/* ── Preferencia de movimiento reducido ────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .aichat-root * {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

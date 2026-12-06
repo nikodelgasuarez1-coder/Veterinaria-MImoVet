@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="verde_principal">#176B62</color>
+    <color name="verde_oscuro">#124B48</color>
+    <color name="verde_claro">#E1F2EC</color>
+    <color name="fondo_general">#F7F8F3</color>
+    <color name="texto_principal">#203A36</color>
+    <color name="texto_secundario">#697A75</color>
+    <color name="borde_suave">#DCE7E2</color>
+    <color name="blanco_tarjeta">#FFFFFFFF</color>
+    <color name="rojo_error">#B84442</color>
+</resources>

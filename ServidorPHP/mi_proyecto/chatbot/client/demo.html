@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo · Chatbot con IA</title>
+
+<link rel="stylesheet" href="chatbot-widget.css">
+
+<style>
+  :root{
+    --p:#4f46e5; --a:#06b6d4;
+    --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --soft:#f8fafc;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:#334155; background:var(--soft); line-height:1.65;
+  }
+
+  header{
+    background:linear-gradient(120deg,#4338ca,#4f46e5 45%,#06b6d4);
+    color:#fff; padding:34px 0;
+  }
+  .c{max-width:920px;margin:0 auto;padding:0 24px}
+  header h1{font-size:30px;font-weight:800;letter-spacing:-.02em;margin-bottom:8px}
+  header p{color:rgba(255,255,255,.88);font-size:15.5px}
+  .chips-demo{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+  .chips-demo span{
+    background:rgba(255,255,255,.18);padding:6px 14px;border-radius:99px;
+    font-size:12.5px;font-weight:600;
+  }
+
+  main{max-width:920px;margin:0 auto;padding:38px 24px 70px}
+
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:18px;
+    padding:28px;margin-bottom:22px;
+    box-shadow:0 1px 3px rgba(15,23,42,.06);
+  }
+  h2{font-size:19px;color:var(--ink);margin-bottom:6px}
+  .sub{color:var(--muted);font-size:14.5px;margin-bottom:22px}
+
+  .pruebas{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:10px;
+  }
+  .pruebas button{
+    padding:12px 15px;border:1.5px solid var(--line);border-radius:12px;
+    background:#fff;color:var(--ink);font:inherit;font-size:14px;font-weight:600;
+    cursor:pointer;text-align:left;transition:.2s;
+  }
+  .pruebas button:hover{
+    border-color:var(--p);color:var(--p);
+    background:#eef2ff;transform:translateY(-2px);
+  }
+
+  .api-box{
+    background:#0f172a;color:#e2e8f0;border-radius:14px;padding:20px;
+    font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;
+    overflow-x:auto;line-height:1.7;
+  }
+  .api-box .k{color:#7dd3fc}
+  .api-box .s{color:#86efac}
+  .api-box .c{color:#64748b}
+  .api-box .m{color:#c4b5fd}
+
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{text-align:left;padding:11px 10px;font-size:12px;text-transform:uppercase;
+     letter-spacing:.05em;color:var(--muted);border-bottom:2px solid var(--line)}
+  td{padding:12px 10px;border-bottom:1px solid var(--soft);vertical-align:top}
+  code{background:#eef2ff;color:#4338ca;padding:2px 7px;border-radius:5px;
+       font-family:ui-monospace,Menlo,monospace;font-size:12.5px}
+
+  .fila{display:flex;gap:14px;align-items:flex-start;padding:16px 0;
+        border-bottom:1px solid var(--soft)}
+  .fila:last-child{border:0;padding-bottom:0}
+  .fila .n{
+    width:30px;height:30px;flex-shrink:0;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--p),var(--a));color:#fff;
+    border-radius:9px;font-weight:800;font-size:13.5px;
+  }
+  .fila b{display:block;color:var(--ink);margin-bottom:3px}
+  .fila p{font-size:14px;color:var(--muted)}
+
+  a.b{
+    display:inline-block;padding:11px 20px;background:var(--p);color:#fff;
+    border-radius:11px;text-decoration:none;font-weight:700;font-size:14px;
+  }
+  a.b:hover{background:#4338ca}
+  a.b.sec{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+  a.b.sec:hover{border-color:var(--p);color:var(--p)}
+
+  .aviso{
+    background:#fef3c7;border:1px solid #fde68a;color:#92400e;
+    padding:15px 19px;border-radius:13px;font-size:14px;margin-bottom:22px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="c">
+    <h1>🤖 Chatbot con IA — Demostración</h1>
+    <p>Bot independiente, sin ataduras a ninguna aplicación. Aprende de lo que no sabe.</p>
+    <div class="chips-demo">
+      <span>Sin claves de API</span>
+      <span>PHP + MySQL</span>
+      <span>Widget en 1 línea</span>
+      <span>Autoaprendizaje</span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <div class="aviso">
+    <b>¿Sigue sin responder?</b> Verifica que XAMPP esté encendido, que
+    importaste <code>database/schema.sql</code> y que <code>chatbot.php</code>
+    está en <code>C:\xampp\htdocs\chatbot\</code>. Después recarga esta página.
+  </div>
+
+  <div class="card">
+    <h2>🧪 Prueba el bot ahora</h2>
+    <p class="sub">
+      Pulsa el botón verde de la esquina inferior derecha y usa estas frases.
+      Fíjate en que reconoce cosas escritas <em>mal</em> a propósito:
+      el motor calcula parecido por trigramas, así que tolera errores.
+    </p>
+    <div class="pruebas">
+      <button data-q="hola">hola</button>
+      <button data-q="hola qe tal">hola qe tal  (con errores)</button>
+      <button data-q="como recupero mi contraseña">cómo recupero mi contraseña</button>
+      <button data-q="olvidé la clave y no puedo entrar">olvidé la clave, no puedo entrar</button>
+      <button data-q="quiero hablar con un humano">quiero hablar con una persona</button>
+      <button data-q="la app no funciona">la app no funciona</button>
+      <button data-q="gracias!">gracias!</button>
+      <button data-q="precio del plan">precio del plan  (no lo sabe → aprende)</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🔌 Cómo se llama desde tu aplicación</h2>
+    <p class="sub">Una sola línea de <code>fetch</code>. Nada más.</p>
+    <div class="api-box">
+<span class="c">// JavaScript / React / Vue / Angular / React Native</span>
+<span class="k">const</span> r = <span class="k">await</span> fetch(<span class="s">'https://tu-servidor.com/chatbot.php'</span>, {
+  method: <span class="s">'POST'</span>,
+  headers: { <span class="s">'Content-Type'</span>: <span class="s">'application/json'</span> },
+  body: JSON.stringify({
+    mensaje:   <span class="s">'¿cuánto cuesta el plan?'</span>,
+    session_id: <span class="s">'sesion-del-usuario'</span>,   <span class="c">// opcional</span>
+    user_id:    <span class="s">'usuario-42'</span>,          <span class="c">// opcional</span>
+    platform:   <span class="s">'android'</span>               <span class="c">// opcional</span>
+  })
+});
+<span class="k">const</span> data = <span class="k">await</span> r.json();
+console.log(data.reply);   <span class="c">// ← la respuesta del bot</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📦 Lo que devuelve</h2>
+    <p class="sub">
+      Siempre el mismo formato, para que tu app nunca se rompa.
+      Fíjate en <code>learning: true</code> — te avisa de que está aprendiendo algo nuevo.
+    </p>
+    <div class="api-box">
+{
+  <span class="s">"ok"</span>:         <span class="k">true</span>,
+  <span class="s">"reply"</span>:      <span class="s">"¡Hola! ¿En qué te ayudo?"</span>,
+  <span class="s">"source"</span>:     <span class="s">"knowledge"</span>,   <span class="c">// knowledge | llm | fallback</span>
+  <span class="s">"confidence"</span>:  <span class="k">0.82</span>,
+  <span class="s">"category"</span>:   <span class="s">"saludo"</span>,
+  <span class="s">"learning"</span>:   <span class="k">false</span>,
+  <span class="s">"session_id"</span>: <span class="s">"web-a1b2c3"</span>,
+  <span class="s">"latency_ms"</span>: <span class="k">12</span>
+}
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🧬 Cómo aprende el bot</h2>
+    <p class="sub">Este es el flujo completo, sin trucos ni magia.</p>
+
+    <div class="fila"><div class="n">1</div><div>
+      <b>Llega una pregunta</b>
+      <p>El motor la normaliza (minúsculas, sin acentos, sin puntuación) y la
+      divide en palabras, quitando las vacías: <em>la</em>, <em>de</em>, <em>y</em>…</p>
+    </div></div>
+
+    <div class="fila"><div class="n">2</div><div>
+      <b>La compara con cada habilidad</b>
+      <p>Se puntúa en tres ejes: palabras clave (40&nbsp;%), parecido con las
+      preguntas de ejemplo (40&nbsp;%) y trigramas de caracteres (20&nbsp;%).
+      Los trigramas son lo que permite entender <em>vancunacion</em>.</p>
+    </div></div>
+
+    <div class="fila"><div class="n">3</div><div>
+      <b>Si supera el umbral, responde</b>
+      <p>Con 0,35 basta. Si dos habilidades empatan casi igual y el puntaje es
+      bajo, prefiere no arriesgar y lo manda al paso 4.</p>
+    </div></div>
+
+    <div class="fila"><div class="n">4</div><div>
+      <b>Si no, se anota para aprenderlo</b>
+      <p>La pregunta entra en <code>learning_queue</code> con las palabras clave
+      sugeridas automáticamente y un contador de veces preguntada.</p>
+    </div></div>
+
+    <div class="fila"><div class="n">5</div><div>
+      <b>Tú se lo enseñas en 30 segundos</b>
+      <p>Abres <code>admin.php</code>, escribes la respuesta correcta y pulsas
+      <b>Aprender</b>. A partir de ese momento el bot ya la contesta siempre.</p>
+    </div></div>
+  </div>
+
+  <div class="card">
+    <h2>🔗 Enlaces del paquete</h2>
+    <table>
+      <thead><tr><th>Archivo</th><th>Para qué sirve</th></tr></thead>
+      <tbody>
+        <tr><td><code>chatbot.php</code></td><td>El endpoint. Es lo único que llama tu app.</td></tr>
+        <tr><td><code>admin.php</code></td><td>Panel donde le enseñas cosas al bot.</td></tr>
+        <tr><td><code>knowledge.php</code></td><td>El motor de comprensión.</td></tr>
+        <tr><td><code>config.php</code></td><td>Lo único que necesitas tocar.</td></tr>
+        <tr><td><code>client/chatbot-widget.js</code></td><td>Widget listo para pegar en cualquier web.</td></tr>
+        <tr><td><code>database/schema.sql</code></td><td>Las tablas + contenido inicial.</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:22px;display:flex;gap:11px;flex-wrap:wrap">
+      <a class="b" href="admin.php">Abrir panel del admin</a>
+      <a class="b sec" href="README.md">Ver la guía completa</a>
+    </p>
+  </div>
+
+</main>
+
+<!-- ══ El widget: 2 líneas y listo ══ -->
+<script src="chatbot-widget.js"></script>
+<script>
+  AIChatBot.init({
+    apiUrl:     '../chatbot.php',
+    nombre:     'Asistente',
+    emoji:      '🤖',
+    color:      '#4f46e5',
+    colorSec:   '#06b6d4',
+    bienvenida: '¡Hola! 👋 Soy el asistente de prueba.\n\nEscribe lo que quieras, o usa los botones de arriba. Cuando no sepa algo, lo aprendo.',
+    sugerencias:['Hola', '¿Qué puedes hacer?', 'Hablar con un humano'],
+    abrirAlCargar: true
+  });
+
+  // Los botones de la demo envían al mismo bot
+  document.querySelectorAll('.pruebas button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      AIChatBot.open();
+      AIChatBot.send(b.dataset.q);
+    });
+  });
+</script>
+
+</body>
+</html>

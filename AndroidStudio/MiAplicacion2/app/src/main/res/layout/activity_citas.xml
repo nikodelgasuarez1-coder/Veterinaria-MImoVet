@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:background="@color/fondo_general">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Citas veterinarias"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:textColor="@color/verde_principal"
+        android:gravity="center"
+        android:padding="12dp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Aquí podrás registrar y consultar las citas de tus mascotas."
+        android:textSize="16sp"
+        android:textColor="@color/texto_principal"
+        android:padding="8dp" />
+
+    <Button
+        android:id="@+id/btnNuevaCita"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Registrar nueva cita"
+        android:background="@drawable/bg_button_primary"
+        android:textColor="@color/white" />
+
+    <ProgressBar
+        android:id="@+id/progresoCitas"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/textoEstadoCitas"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Las citas registradas aparecerán aquí."
+        android:textColor="@color/texto_secundario"
+        android:padding="8dp" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:id="@+id/contenedorCitas"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+    </ScrollView>
+
+    <Button
+        android:id="@+id/btnVolverMenuCitas"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Volver al menú"
+        android:background="@drawable/bg_button_dark"
+        android:textColor="@color/white" />
+
+</LinearLayout>
